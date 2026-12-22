@@ -61,7 +61,7 @@ public class AttachmentAppDbContextFactory
         }
 
         var options = new DbContextOptionsBuilder<AttachmentAppDbContext>()
-            .UseSqlServer(connectionString)
+            .UseSqlServer(connectionString, sql => sql.UseCompatibilityLevel(150))
             .Options;
 
         return new AttachmentAppDbContext(options);

@@ -36,7 +36,7 @@ public static class AttachmentServicesRegistrationExtensions
             case RepositoryMode.EfCore:
                 EnsureConnectionString(connectionString, mode);
                 services.AddDbContext<AttachmentAppDbContext>(
-                    options => options.UseSqlServer(connectionString),
+                    options => options.UseSqlServer(connectionString, sql => sql.UseCompatibilityLevel(150)),
                     dbContextLifetime);
                 services.AddTransient(_ => new AttachmentAppDbContextFactory(connectionString!));
                 services.AddTransient<IAttachmentRepository, AttachmentRepository>();

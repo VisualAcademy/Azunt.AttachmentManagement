@@ -1,6 +1,6 @@
 # Azunt.AttachmentManagement
 
-Azunt.AttachmentManagement is a reusable .NET 8 module for managing attachment metadata with EF Core, SQL Server, Dapper, ADO.NET, Blazor, and Open XML Excel export.
+Azunt.AttachmentManagement is a reusable .NET module for managing attachment metadata with EF Core, SQL Server, Dapper, ADO.NET, Blazor, and Open XML Excel export.
 
 ## Features
 
@@ -32,10 +32,34 @@ ModifiedBy
 ## Install
 
 ```powershell
-dotnet add package Azunt.AttachmentManagement --version 1.0.0
+dotnet add package Azunt.AttachmentManagement --version 1.0.1
 ```
 
-## Register in a .NET 8 MVC project using Startup.cs
+## Supported frameworks
+
+NuGet selects a library and matching EF Core providers for the consuming project.
+
+| Target | EF Core, InMemory and SQL Server | Microsoft.Data.SqlClient |
+| --- | --- | --- |
+| net8.0 | 8.0.34 | 6.1.8 |
+| net10.0 | 10.0.16 | 6.1.8 |
+| net11.0 | 11.0.1 | 7.1.2 |
+
+If your application references EF Core directly, keep the runtime and providers on the same version. For SQL connections using Microsoft Entra authentication with SqlClient 7, add the matching `Microsoft.Data.SqlClient.Extensions.Azure` package to the host application.
+
+The EF Core SQL Server registrations and context factory use SQL compatibility level 150 to preserve query generation across targets. This setting does not alter the database.
+
+## Run in memory
+
+```csharp
+using Azunt.AttachmentManagement;
+
+builder.Services.AddDependencyInjectionContainerForAttachmentApp();
+```
+
+The default `EfCoreInMemory` mode uses a shared in-process database. To isolate test data, call `AttachmentAppDbContextFactory.CreateInMemoryDbContext` on a factory instance with a unique database name. The included .NET 10 Blazor demo uses the default mode.
+
+## Register in an MVC project using Startup.cs
 
 ```csharp
 using Azunt.AttachmentManagement;
@@ -96,15 +120,17 @@ await tableBuilder.EnsureIndexesAsync(connectionString);
 
 ## Pack
 
+Use the .NET 11 SDK at the repository root to build all three targets. The library can be packed independently of the demo and SQL Server project.
+
 ```powershell
 dotnet restore .\src\Azunt.AttachmentManagement\Azunt.AttachmentManagement\Azunt.AttachmentManagement.csproj
 
 dotnet build .\src\Azunt.AttachmentManagement\Azunt.AttachmentManagement\Azunt.AttachmentManagement.csproj `
-    -c Release `
+    -c Release -m:1 `
     --no-restore
 
 dotnet pack .\src\Azunt.AttachmentManagement\Azunt.AttachmentManagement\Azunt.AttachmentManagement.csproj `
-    -c Release `
+    -c Release -m:1 `
     --no-build `
     -o .\artifacts
 ```

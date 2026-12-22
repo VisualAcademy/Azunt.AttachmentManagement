@@ -4,6 +4,14 @@ All notable changes to Azunt.AttachmentManagement are documented in this file.
 
 The format is based on Keep a Changelog and this project follows Semantic Versioning.
 
+## [1.0.1] - Unreleased
+
+### Changed
+
+- Target .NET 8, .NET 10 and .NET 11 with matching EF Core, InMemory and SQL Server packages.
+- Use SqlClient 6.1.8 on .NET 8 and 10 and SqlClient 7.1.2 on .NET 11.
+- Preserve SQL Server compatibility level 150 in the EF Core factory and dependency injection registrations.
+
 ## [1.0.0] - 2026-07-27
 
 ### Added
